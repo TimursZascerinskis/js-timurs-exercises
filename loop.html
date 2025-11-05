@@ -1,0 +1,39 @@
+
+  <body>
+    <h1>2. uzdevums: Lietotāja ievades apstrāde</h1>
+
+    <input id="start" type="number" placeholder="1. skaitlis" />
+    <input id="end" type="number" placeholder="2. skaitlis" />
+    <button id="showBtn">Rādīt</button>
+
+    <p id="result"></p>
+
+    <script>
+      const startInput = document.getElementById("start");
+      const endInput = document.getElementById("end");
+      const result = document.getElementById("result");
+
+      document.getElementById("showBtn").addEventListener("click", () => {
+        const a = Number(startInput.value);
+        const b = Number(endInput.value);
+
+        if (!Number.isInteger(a) || !Number.isInteger(b) || a <= 0 || b <= 0) {
+          alert("Abiem skaitļiem jābūt naturāliem (1, 2, 3, ...)");
+          return;
+        }
+
+        if (a >= b) {
+          alert("Pirmajam skaitlim jābūt mazākam par otro!");
+          return;
+        }
+
+        let output = "";
+        for (let i = a + 1; i < b; i++) {
+          output += i + " ";
+          console.log(i);
+        }
+
+        result.textContent = output || "Nav skaitļu starp robežām.";
+      });
+    </script>
+  </body>
