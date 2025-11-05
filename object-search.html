@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="lv">
+  <body>
+    <h1>3. uzdevums: DOM un lietotāja ievade</h1>
+
+    <input id="attrInput" type="text" placeholder="Ievadi atribūtu (piem., model)">
+    <button id="searchBtn">Meklēt</button>
+
+    <p id="result"></p>
+
+    <script>
+      const car = {
+        brand: "Volkswagen",
+        model: "Golf",
+        year: 2018,
+        color: "melna",
+        owner: "Jānis"
+      };
+
+      const input = document.getElementById("attrInput");
+      const button = document.getElementById("searchBtn");
+      const result = document.getElementById("result");
+
+      button.addEventListener("click", function() {
+        const key = input.value.trim(); 
+
+        if (key === "") {
+          result.textContent = "Lūdzu ievadi atribūta nosaukumu!";
+          return;
+        }
+
+        if (car[key] !== undefined) {
+          result.textContent = "Atribūta '" + key + "' vērtība ir: " + car[key];
+        } else {
+          result.textContent = "Šāds atribūts neeksistē!";
+        }
+      });
+    </script>
+  </body>
+</html>
