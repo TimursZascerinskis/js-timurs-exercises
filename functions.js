@@ -21,3 +21,4 @@ function printRange(start, end) {
     }
 }
 printRange(5, 8);
+//10.uzd
